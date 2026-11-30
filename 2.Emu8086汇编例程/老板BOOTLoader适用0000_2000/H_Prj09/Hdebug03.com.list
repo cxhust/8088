@@ -1,0 +1,318 @@
+EMU8086 GENERATED LISTING. MACHINE CODE <- SOURCE.
+ 
+Hdebug03.com -- emu8086 assembler version: 4.08  
+ 
+[ 2025/9/17 星期三  --  15:17:40 ] 
+ 
+===================================================================================================
+[LINE]     LOC: MACHINE CODE                          SOURCE
+===================================================================================================
+ 
+[   1]        :                                       ; 串口控制LED程序 (18.432MHz时钟)
+[   2]        :                                       ; 硬件配置:
+[   3]        :                                       ;   PC16550 基地址: 100H
+[   4]        :                                       ;   8259 PIC 端口: 400H(命令), 402H(数据)
+[   5]        :                                       ;   LED端口: 800H (0xFF亮, 0x00灭)
+[   6]        :                                       ;   16550中断引脚连接8259的IR1 (中断类型码21H)
+[   7]        :                                       
+[   8]        :                                       ORG 100H            ; COM文件起始地址
+[   9]    0100: E9 D3 00                              JMP INIT            ; 跳转到初始化程序
+[  10]        :                                       
+[  11]        :                                       ; 数据段
+[  12]    0103: 00                                    RECV_BYTE DB 0      ; 接收数据字节
+[  13]    0104: 00                                    LED_STATE DB 00H   ; LED初始状态(全亮)
+[  14]    0105: FF                                    INTR_MASK DB 0ffh     ; 保存原始中断屏蔽字
+[  15]        :                                       
+[  16]        :                                       ; 16550寄存器偏移地址
+[  17]        :                                       UART_BASE EQU 100H
+[  18]        :                                       RBR_THR EQU UART_BASE + 0  ; 接收/发送寄存器
+[  19]        :                                       IER     EQU UART_BASE + 1  ; 中断使能寄存器
+[  20]        :                                       IIR_FCR EQU UART_BASE + 2  ; 中断标识/FIFO控制
+[  21]        :                                       LCR     EQU UART_BASE + 3  ; 线路控制寄存器
+[  22]        :                                       MCR     EQU UART_BASE + 4  ; 调制解调器控制寄存器
+[  23]        :                                       LSR     EQU UART_BASE + 5  ; 线路状态寄存器
+[  24]        :                                       DLL     EQU UART_BASE + 0  ; 除数锁存低字节 (DLAB=1)
+[  25]        :                                       DLM     EQU UART_BASE + 1  ; 除数锁存高字节 (DLAB=1)
+[  26]        :                                       
+[  27]        :                                       ; 8259端口
+[  28]        :                                       PIC_CMD EQU 400H
+[  29]        :                                       PIC_DATA EQU 402H
+[  30]        :                                       
+[  31]        :                                       ; 中断服务程序(IR1)
+[  32]    0106:                                       UART_ISR PROC FAR
+[  33]    0106: 50                                    PUSH AX
+[  34]    0107: 52                                    PUSH DX
+[  35]        :                                       
+[  36]        :                                       ; 检查中断源
+[  37]    0108: BA 02 01                              MOV DX, IIR_FCR
+[  38]    010B: EC                                    IN AL, DX
+[  39]    010C: A8 01                                 TEST AL, 1        ; 检查是否有待处理中断
+[  40]    010E: 75 2F                                 JNZ ISR_EXIT      ; 无中断则退出
+[  41]        :                                       
+[  42]        :                                       ; 仅处理接收数据中断
+[  43]    0110: A8 04                                 TEST AL, 4        ; 检查是否为接收中断
+[  44]    0112: 75 2B                                 JNZ ISR_EXIT      ; 不是则退出
+[  45]        :                                       
+[  46]        :                                       ; 读取接收到的数据
+[  47]    0114: BA 00 01                              MOV DX, RBR_THR
+[  48]    0117: EC                                    IN AL, DX
+[  49]    0118: A2 03 01                              MOV [RECV_BYTE], AL
+[  50]        :                                       
+[  51]        :                                       ; 根据接收字符控制LED
+[  52]    011B: 3C 31                                 CMP AL, '1'       ; 接收到'1'?
+[  53]    011D: 74 06                                 JE TURN_ON
+[  54]    011F: 3C 30                                 CMP AL, '0'       ; 接收到'0'?
+[  55]    0121: 74 09                                 JE TURN_OFF
+[  56]    0123: EB 0C                                 JMP UPDATE_LED    ; 其他字符不改变状态
+[  57]        :                                       
+[  58]    0125:                                       TURN_ON:
+[  59]    0125: C6 06 04 01 55                        MOV [LED_STATE], 055H ; 设置全亮
+[  60]    012A: EB 05                                 JMP UPDATE_LED
+[  61]        :                                       
+[  62]    012C:                                       TURN_OFF:
+[  63]    012C: C6 06 04 01 00                        MOV [LED_STATE], 00H  ; 设置全灭
+[  64]        :                                       
+[  65]    0131:                                       UPDATE_LED:
+[  66]        :                                       ; 更新LED状态
+[  67]    0131: BA 00 08                              MOV DX, 800H
+[  68]    0134: A0 04 01                              MOV AL, [LED_STATE]
+[  69]    0137: EE                                    OUT DX, AL
+[  70]        :                                       
+[  71]        :                                       ; 回显接收到的字符
+[  72]    0138: BA 00 01                              MOV DX, RBR_THR
+[  73]    013B: A0 03 01                              MOV AL, [RECV_BYTE]
+[  74]    013E: EE                                    OUT DX, AL
+[  75]        :                                       
+[  76]    013F:                                       ISR_EXIT:
+[  77]        :                                       ; 发送EOI到8259
+[  78]    013F: B0 20                                 MOV AL, 20H
+[  79]    0141: BA 00 04                              MOV DX, PIC_CMD
+[  80]    0144: EE                                    OUT DX, AL
+[  81]        :                                       
+[  82]    0145: 5A                                    POP DX
+[  83]    0146: 58                                    POP AX
+[  84]    0147: CF                                    IRET
+[  85]        :                                       UART_ISR ENDP
+[  86]        :                                       
+[  87]        :                                       ; 初始化UART (波特率9600, 18.432MHz时钟)
+[  88]    0148:                                       INIT_UART:
+[  89]        :                                       ; 设置波特率除数(9600 @ 18.432MHz)
+[  90]        :                                       ; 除数 = 18.432MHz / (16 * 9600) = 120 (78H)
+[  91]    0148: BA 03 01                              MOV DX, LCR
+[  92]    014B: B0 80                                 MOV AL, 80H       ; 设置DLAB=1
+[  93]    014D: EE                                    OUT DX, AL
+[  94]        :                                       
+[  95]    014E: BA 00 01                              MOV DX, DLL       ; 除数锁存低字节
+[  96]    0151: B0 78                                 MOV AL, 78H       ; 120 = 78H
+[  97]    0153: EE                                    OUT DX, AL
+[  98]        :                                       
+[  99]    0154: BA 01 01                              MOV DX, DLM       ; 除数锁存高字节
+[ 100]    0157: B0 00                                 MOV AL, 00H       ; 高位为0
+[ 101]    0159: EE                                    OUT DX, AL
+[ 102]        :                                       
+[ 103]        :                                       ; 设置线路参数: 8位数据, 1停止位, 无校验
+[ 104]    015A: BA 03 01                              MOV DX, LCR
+[ 105]    015D: B0 03                                 MOV AL, 03H       ; 8N1, DLAB=0
+[ 106]    015F: EE                                    OUT DX, AL
+[ 107]        :                                       
+[ 108]        :                                       ; 启用FIFO
+[ 109]    0160: BA 02 01                              MOV DX, IIR_FCR
+[ 110]    0163: B0 C7                                 MOV AL, 0C7H      ; 启用FIFO, 14字节触发点
+[ 111]    0165: EE                                    OUT DX, AL
+[ 112]        :                                       
+[ 113]        :                                       ; 设置调制解调器控制
+[ 114]    0166: BA 04 01                              MOV DX, MCR
+[ 115]    0169: B0 0B                                 MOV AL, 0BH       ; 启用OUT2(中断使能), RTS和DTR
+[ 116]    016B: EE                                    OUT DX, AL
+[ 117]        :                                       
+[ 118]        :                                       ; 启用接收数据中断
+[ 119]    016C: BA 01 01                              MOV DX, IER
+[ 120]    016F: B0 01                                 MOV AL, 01H       ; 仅启用接收数据中断
+[ 121]    0171: EE                                    OUT DX, AL
+[ 122]    0172: C3                                    RET
+[ 123]        :                                       
+[ 124]        :                                       ; 初始化8259
+[ 125]    0173:                                       INIT_PIC:
+[ 126]        :                                       ; 保存原始中断屏蔽字
+[ 127]    0173: BA 02 04                              MOV DX, PIC_DATA
+[ 128]    0176: EC                                    IN AL, DX
+[ 129]    0177: A2 05 01                              MOV [INTR_MASK], AL
+[ 130]        :                                       
+[ 131]        :                                       ; 初始化8259
+[ 132]    017A: BA 00 04                              MOV DX, PIC_CMD
+[ 133]    017D: B0 13                                 MOV AL, 13H       ; ICW1: 边沿触发, 级联, 需要ICW4
+[ 134]    017F: EE                                    OUT DX, AL
+[ 135]        :                                       
+[ 136]    0180: BA 02 04                              MOV DX, PIC_DATA
+[ 137]    0183: B0 20                                 MOV AL, 20H       ; ICW2: 中断向量基值20H
+[ 138]    0185: EE                                    OUT DX, AL
+[ 139]        :                                       
+[ 140]    0186: B0 01                                 MOV AL, 01H       ; ICW4: 8086模式, 非缓冲, 正常EOI
+[ 141]    0188: EE                                    OUT DX, AL
+[ 142]        :                                       
+[ 143]        :                                       ; 启用IR1中断
+[ 144]    0189: A0 05 01                              MOV AL, [INTR_MASK]
+[ 145]    018C: 24 FD                                 AND AL, 0FDH      ; 清除IR1屏蔽位(11111101)
+[ 146]    018E: EE                                    OUT DX, AL
+[ 147]    018F: C3                                    RET
+[ 148]        :                                       
+[ 149]        :                                       ; 初始化LED
+[ 150]    0190:                                       INIT_LED:
+[ 151]    0190: BA 00 08                              MOV DX, 800H
+[ 152]    0193: A0 04 01                              MOV AL, [LED_STATE] ; 初始状态(全亮)
+[ 153]    0196: EE                                    OUT DX, AL
+[ 154]    0197: C3                                    RET
+[ 155]        :                                       
+[ 156]        :                                       
+[ 157]        :                                       ; 精确1秒延时子程序
+[ 158]        :                                       ; 输入: 无
+[ 159]        :                                       ; 输出: 无
+[ 160]        :                                       ; 使用寄存器: CX, DX
+[ 161]    0198:                                       DELAY_1S PROC
+[ 162]    0198: 51                                    PUSH CX
+[ 163]    0199: 52                                    PUSH DX
+[ 164]        :                                       
+[ 165]        :                                       ; 使用EMU8086的精确延时方法
+[ 166]    019A: B9 05 00                              MOV CX, 05H      ; 外层循环次数 (调整此值可改变总延时)
+[ 167]    019D:                                       DELAY_OUTER:
+[ 168]    019D: BA FF 4F                              MOV DX, 4FFFH    ; 内层循环计数器
+[ 169]        :                                       
+[ 170]        :                                       ; 精确计时循环 (约0.066秒)
+[ 171]    01A0:                                       DELAY_INNER:
+[ 172]    01A0: 90                                    NOP              ; 1周期
+[ 173]    01A1: 90                                    NOP              ; 1周期
+[ 174]    01A2: 90                                    NOP              ; 1周期
+[ 175]    01A3: 4A                                    DEC DX           ; 1周期
+[ 176]    01A4: 75 FA                                 JNZ DELAY_INNER  ; 4周期(跳转)/3周期(不跳)
+[ 177]        :                                       
+[ 178]    01A6: E2 F5                                 LOOP DELAY_OUTER ; 17/5周期
+[ 179]        :                                       
+[ 180]        :                                       ; 微调延时 (约0.01秒)
+[ 181]    01A8: B9 FF 00                              MOV CX, 0FFH
+[ 182]    01AB:                                       MICRO_DELAY:
+[ 183]    01AB: 90                                    NOP
+[ 184]    01AC: 90                                    NOP
+[ 185]    01AD: E2 FC                                 LOOP MICRO_DELAY
+[ 186]        :                                       
+[ 187]    01AF: 5A                                    POP DX
+[ 188]    01B0: 59                                    POP CX
+[ 189]    01B1: C3                                    RET
+[ 190]        :                                       DELAY_1S ENDP
+[ 191]        :                                       
+[ 192]        :                                       
+[ 193]        :                                       ; 发送单个字符
+[ 194]        :                                       ; 输入: AL = 要发送的字符
+[ 195]    01B2:                                       SEND_CHAR:
+[ 196]    01B2: 52                                    PUSH DX
+[ 197]    01B3: 50                                    PUSH AX
+[ 198]        :                                       
+[ 199]        :                                       ; 保存字符
+[ 200]    01B4: 8A E0                                 MOV AH, AL
+[ 201]        :                                       
+[ 202]    01B6:                                       SEND_WAIT:
+[ 203]        :                                       ; 检查发送保持寄存器是否为空
+[ 204]    01B6: BA 05 01                              MOV DX, LSR
+[ 205]    01B9: EC                                    IN AL, DX
+[ 206]    01BA: A8 20                                 TEST AL, 20H      ; 检查THRE位(bit5)
+[ 207]    01BC: 74 F8                                 JZ SEND_WAIT      ; 不为空则等待
+[ 208]        :                                       
+[ 209]        :                                       ; 发送字符
+[ 210]    01BE: BA 00 01                              MOV DX, RBR_THR
+[ 211]    01C1: 8A C4                                 MOV AL, AH
+[ 212]    01C3: EE                                    OUT DX, AL
+[ 213]        :                                       
+[ 214]    01C4: 58                                    POP AX
+[ 215]    01C5: 5A                                    POP DX
+[ 216]    01C6: C3                                    RET
+[ 217]        :                                       ; 发送字符串
+[ 218]        :                                       ; 输入: DS:SI = 字符串地址(以0结尾)
+[ 219]    01C7:                                       SEND_STRING:
+[ 220]    01C7: 56                                    PUSH SI
+[ 221]    01C8: 50                                    PUSH AX
+[ 222]        :                                       
+[ 223]    01C9:                                       SEND_LOOP:
+[ 224]    01C9: AC                                    LODSB             ; 从[DS:SI]加载字符到AL, SI++
+[ 225]    01CA: 0A C0                                 OR AL, AL         ; 检查是否结束(AL=0)
+[ 226]    01CC: 74 05                                 JZ SEND_DONE      ; 是则结束
+[ 227]        :                                       
+[ 228]    01CE: E8 E1 FF                              CALL SEND_CHAR    ; 发送当前字符
+[ 229]    01D1: EB F6                                 JMP SEND_LOOP     ; 继续发送
+[ 230]        :                                       
+[ 231]    01D3:                                       SEND_DONE:
+[ 232]    01D3: 58                                    POP AX
+[ 233]    01D4: 5E                                    POP SI
+[ 234]    01D5: C3                                    RET
+[ 235]        :                                       
+[ 236]        :                                       
+[ 237]        :                                       
+[ 238]        :                                       ; 主初始化程序
+[ 239]    01D6:                                       INIT:
+[ 240]    01D6: FA                                    CLI               ; 关中断
+[ 241]    01D7: B8 F0 01                              MOV AX,01F0H
+[ 242]    01DA: 8E D0                                 MOV SS,AX
+[ 243]    01DC: 8E D8                                 MOV DS,AX
+[ 244]    01DE: 90                                    NOP
+[ 245]        :                                       
+[ 246]        :                                       ; 设置中断向量(21H号中断)
+[ 247]    01DF: 33 C0                                 XOR AX, AX
+[ 248]    01E1: 8E C0                                 MOV ES, AX
+[ 249]    01E3: BF 84 00                              MOV DI, 21H * 4    ; 中断向量表地址
+[ 250]    01E6: B8 06 01                              MOV AX, OFFSET UART_ISR
+[ 251]    01E9: FC                                    CLD
+[ 252]    01EA: AB                                    STOSW             ; 设置偏移地址
+[ 253]    01EB: 8C C8                                 MOV AX, CS
+[ 254]    01ED: AB                                    STOSW             ; 设置段地址
+[ 255]        :                                       
+[ 256]        :                                       ; 初始化UART
+[ 257]    01EE: E8 57 FF                              CALL INIT_UART
+[ 258]        :                                       
+[ 259]        :                                       ; 初始化8259
+[ 260]        :                                       ; CALL INIT_PIC
+[ 261]        :                                       
+[ 262]        :                                       ; 初始化LED
+[ 263]    01F1: E8 9C FF                              CALL INIT_LED
+[ 264]        :                                       
+[ 265]    01F4: FB                                    STI               ; 开中断
+[ 266]        :                                       
+[ 267]        :                                       ; 主循环(等待中断)
+[ 268]    01F5:                                       MAIN_LOOP:
+[ 269]        :                                       ;HLT               ; 等待中断
+[ 270]        :                                       ; 点亮LED
+[ 271]    01F5: BA 00 08                              MOV DX, 800H
+[ 272]    01F8: B0 FF                                 MOV AL, 0FFh
+[ 273]    01FA: EE                                    OUT DX, AL
+[ 274]        :                                       
+[ 275]        :                                       
+[ 276]        :                                       ; 发送字符串
+[ 277]    01FB: BE 0C 02                              MOV SI, OFFSET MESSAGE
+[ 278]    01FE: E8 C6 FF                              CALL SEND_STRING
+[ 279]        :                                       
+[ 280]        :                                       
+[ 281]    0201: E8 94 FF                              CALL DELAY_1S     ; 延时1秒
+[ 282]        :                                       
+[ 283]        :                                       ; 熄灭LED
+[ 284]    0204: B0 00                                 MOV AL,00H
+[ 285]    0206: EE                                    OUT DX, AL
+[ 286]        :                                       
+[ 287]    0207: E8 8E FF                              CALL DELAY_1S     ; 延时1秒
+[ 288]        :                                       
+[ 289]    020A: EB E9                                 JMP MAIN_LOOP
+[ 290]        :                                       
+[ 291]        :                                       
+[ 292]        :                                       
+[ 293]        :                                       
+[ 294]    020C: 48 65 6C 6C 6F 20 57 6F 72 6C 21 20   MESSAGE DB 'Hello Worl!     ',13,10, 0  ; 要发送的字符串 (以0结尾)
+                20 20 20 20 0D 0A 00                
+[ 295]        :                                       
+[ 296]    021F: 55 55 55 55 55                        DB   55H,55H,55H,55H,55H
+[ 297]        :                                       
+[ 298]        :                                       END INIT             ; 程序结束点
+[ 299]        :                                       
+ 
+===================================================================================================
+ 
+
+
+
+
+===================================================================================================

@@ -1,0 +1,64 @@
+
+ Start  Stop   Length Name                   Class
+ 00000H 005E7H 005E8H _TEXT                  CODE
+ 005E8H 006FEH 00117H _DATA                  DATA
+ 00700H 00AFFH 00400H STACK                  STACK
+ 00B00H 00B00H 00000H CONST                  CONST
+ 00B00H 00B00H 00000H _BSS                   BSS
+
+ Origin   Group
+ 0000:0   DGROUP
+
+  Address         Publics by Name
+
+ 0000:0492       _MAIN
+ 0000:0614       _NMI_COUNT
+ 0000:0110       _NMI_HANDLER
+ 0000:9876  Abs  __ACRTUSED
+ 0000:060E       _cs_adr
+ 0000:060D       _cx
+ 0000:039E       _delay
+ 0000:03DB       _display_numbers
+ 0000:0610       _ds_adr
+ 0000:06FA       _end_flag
+ 0000:043E       _init_8253
+ 0000:03CA       _init_8255
+ 0000:0463       _init_8259
+ 0000:0124       _inp
+ 0000:0118       _outp
+ 0000:0138       _register_read
+ 0000:0616       _seg_codes
+ 0000:0379       _set_int
+ 0000:0612       _ss_adr
+ 0000:05E8       _str
+ 0000:021C       _tiny_sprintf
+ 0000:014C       _uart_send
+ 0000:0176       _uart_str_send
+
+  Address         Publics by Value
+
+ 0000:0110       _NMI_HANDLER
+ 0000:0118       _outp
+ 0000:0124       _inp
+ 0000:0138       _register_read
+ 0000:014C       _uart_send
+ 0000:0176       _uart_str_send
+ 0000:021C       _tiny_sprintf
+ 0000:0379       _set_int
+ 0000:039E       _delay
+ 0000:03CA       _init_8255
+ 0000:03DB       _display_numbers
+ 0000:043E       _init_8253
+ 0000:0463       _init_8259
+ 0000:0492       _MAIN
+ 0000:05E8       _str
+ 0000:060D       _cx
+ 0000:060E       _cs_adr
+ 0000:0610       _ds_adr
+ 0000:0612       _ss_adr
+ 0000:0614       _NMI_COUNT
+ 0000:0616       _seg_codes
+ 0000:06FA       _end_flag
+ 0000:9876  Abs  __ACRTUSED
+
+Program entry point at 0000:0100

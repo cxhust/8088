@@ -1,0 +1,31 @@
+< THE SYMBOL TABLE >  Hdebug03.com  --  emu8086 assembler version: 4.08 
+===================================================================================================
+Name                     	Offset    	Size      	Type      	Segment   
+===================================================================================================
+RECV_BYTE                	00103     	1         	VAR       	(NOSEG)   
+LED_STATE                	00104     	1         	VAR       	(NOSEG)   
+INTR_MASK                	00105     	1         	VAR       	(NOSEG)   
+UART_ISR                 	00106     	-1        	FAR       	(NOSEG)   
+TURN_ON                  	00125     	-1        	LABEL     	(NOSEG)   
+TURN_OFF                 	0012C     	-1        	LABEL     	(NOSEG)   
+UPDATE_LED               	00131     	-1        	LABEL     	(NOSEG)   
+ISR_EXIT                 	0013F     	-1        	LABEL     	(NOSEG)   
+INIT_UART                	00148     	-1        	LABEL     	(NOSEG)   
+INIT_PIC                 	00173     	-1        	LABEL     	(NOSEG)   
+INIT_LED                 	00190     	-1        	LABEL     	(NOSEG)   
+DELAY_1S                 	00198     	-1        	NEAR      	(NOSEG)   
+DELAY_OUTER              	0019D     	-1        	LABEL     	(NOSEG)   
+DELAY_INNER              	001A0     	-1        	LABEL     	(NOSEG)   
+MICRO_DELAY              	001AB     	-1        	LABEL     	(NOSEG)   
+SEND_CHAR                	001B2     	-1        	LABEL     	(NOSEG)   
+SEND_WAIT                	001B6     	-1        	LABEL     	(NOSEG)   
+SEND_STRING              	001C7     	-1        	LABEL     	(NOSEG)   
+SEND_LOOP                	001C9     	-1        	LABEL     	(NOSEG)   
+SEND_DONE                	001D3     	-1        	LABEL     	(NOSEG)   
+INIT                     	001D6     	-1        	LABEL     	(NOSEG)   
+MAIN_LOOP                	001F5     	-1        	LABEL     	(NOSEG)   
+MESSAGE                  	0020C     	1         	VAR       	(NOSEG)   
+===================================================================================================
+[ 2025/9/17 ÐÇÆÚÈý  --  15:17:40 ] 
+< END >
+ 

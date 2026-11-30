@@ -1,0 +1,89 @@
+
+ Start  Stop   Length Name                   Class
+ 00000H 007E5H 007E6H _TEXT                  CODE
+ 007E6H 00978H 00193H _DATA                  DATA
+ 00980H 00D7FH 00400H STACK                  STACK
+ 00D80H 00D80H 00000H CONST                  CONST
+ 00D80H 00D80H 00000H _BSS                   BSS
+ 00D80H 00E03H 00084H c_common               BSS
+
+ Origin   Group
+ 0000:0   DGROUP
+
+  Address         Publics by Name
+
+ 0000:0476       _DISPLAY_INTR
+ 0000:063B       _MAIN
+ 0000:0812       _NMI_COUNT
+ 0000:0113       _NMI_HANDLER
+ 0000:9876  Abs  __ACRTUSED
+ 0000:0619       _buff_2232_init
+ 0000:0DD2       _buff_232
+ 0000:0D80       _buffer
+ 0000:080C       _cs_adr
+ 0000:080B       _cx
+ 0000:03D6       _delay
+ 0000:0413       _display_numbers
+ 0000:080E       _ds_adr
+ 0000:0974       _end_flag
+ 0000:04EE       _init_8253
+ 0000:0402       _init_8255
+ 0000:0513       _init_8259
+ 0000:0159       _inp
+ 0000:014D       _outp
+ 0000:08B6       _p_buff_232
+ 0000:08B5       _r_data
+ 0000:016D       _register_read
+ 0000:0814       _seg_codes
+ 0000:03AE       _set_int
+ 0000:0810       _ss_adr
+ 0000:07E6       _str
+ 0000:0DD0       _t_clock
+ 0000:0542       _t_clock_init
+ 0000:0558       _t_clock_uart_out
+ 0000:0251       _tiny_sprintf
+ 0000:05CD       _uart_fifo_read
+ 0000:011E       _uart_pc16550_init
+ 0000:05E1       _uart_read
+ 0000:0181       _uart_send
+ 0000:01AB       _uart_str_send
+
+  Address         Publics by Value
+
+ 0000:0113       _NMI_HANDLER
+ 0000:011E       _uart_pc16550_init
+ 0000:014D       _outp
+ 0000:0159       _inp
+ 0000:016D       _register_read
+ 0000:0181       _uart_send
+ 0000:01AB       _uart_str_send
+ 0000:0251       _tiny_sprintf
+ 0000:03AE       _set_int
+ 0000:03D6       _delay
+ 0000:0402       _init_8255
+ 0000:0413       _display_numbers
+ 0000:0476       _DISPLAY_INTR
+ 0000:04EE       _init_8253
+ 0000:0513       _init_8259
+ 0000:0542       _t_clock_init
+ 0000:0558       _t_clock_uart_out
+ 0000:05CD       _uart_fifo_read
+ 0000:05E1       _uart_read
+ 0000:0619       _buff_2232_init
+ 0000:063B       _MAIN
+ 0000:07E6       _str
+ 0000:080B       _cx
+ 0000:080C       _cs_adr
+ 0000:080E       _ds_adr
+ 0000:0810       _ss_adr
+ 0000:0812       _NMI_COUNT
+ 0000:0814       _seg_codes
+ 0000:08B5       _r_data
+ 0000:08B6       _p_buff_232
+ 0000:0974       _end_flag
+ 0000:0D80       _buffer
+ 0000:0DD0       _t_clock
+ 0000:0DD2       _buff_232
+ 0000:9876  Abs  __ACRTUSED
+
+Program entry point at 0000:0100

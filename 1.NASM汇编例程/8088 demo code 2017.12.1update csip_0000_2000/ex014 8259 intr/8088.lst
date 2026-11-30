@@ -1,0 +1,76 @@
+     1                                  section .text
+     2                                      org 0x2000        ; COM文件起始地址
+     3                                  
+     4                                  start:
+     5 00000000 E91900                      jmp init         ; 跳转到初始化程序
+     6                                  
+     7                                  ; 数据段
+     8 00000003 FF                      led_state db 0xff    ; LED初始状态(全亮)
+     9 00000004 00                      int_mask db 0        ; 保存原始中断屏蔽字
+    10                                  
+    11                                  ; 中断服务程序(IR0)
+    12                                  isr:
+    13 00000005 50                          push ax          ; 保存寄存器
+    14 00000006 52                          push dx
+    15                                      
+    16                                      ; LED状态反转
+    17 00000007 A0[0300]                    mov al, [led_state]
+    18 0000000A F6D0                        not al
+    19 0000000C A2[0300]                    mov [led_state], al
+    20                                      
+    21                                      ; 输出到LED端口
+    22 0000000F BA0008                      mov dx, 0x800
+    23 00000012 EE                          out dx, al
+    24                                      
+    25                                      ; 发送EOI命令(结束中断)
+    26 00000013 BA0004                      mov dx, 0x400
+    27 00000016 B020                        mov al, 0x20     ; OCW2: 非特殊EOI命令
+    28 00000018 EE                          out dx, al
+    29                                      
+    30 00000019 5A                          pop dx           ; 恢复寄存器
+    31 0000001A 58                          pop ax
+    32 0000001B CF                          iret             ; 中断返回
+    33                                  
+    34                                  ; 初始化程序
+    35                                  init:
+    36 0000001C FA                          cli              ; 关中断
+    37                                      
+    38                                      ; 设置中断向量(中断号20H)
+    39 0000001D B80000                      mov ax, 0
+    40 00000020 8EC0                        mov es, ax
+    41 00000022 BF8000                      mov di, 0x20 * 4 ; 中断向量表地址
+    42 00000025 B8[0500]                    mov ax, isr      ; 设置偏移地址
+    43 00000028 268905                      mov [es:di], ax
+    44 0000002B 8CC8                        mov ax, cs       ; 设置段地址
+    45 0000002D 26894502                    mov [es:di+2], ax
+    46                                      
+    47                                      ; 初始化8259
+    48 00000031 BA0004                      mov dx, 0x400    ; ICW1: 边沿触发, 级联, 需要ICW4
+    49 00000034 B013                        mov al, 0x13     ; 00010011B
+    50 00000036 EE                          out dx, al
+    51                                      
+    52 00000037 BA0204                      mov dx, 0x402    ; ICW2: 设置中断向量基值20H
+    53 0000003A B020                        mov al, 0x20
+    54 0000003C EE                          out dx, al
+    55                                      
+    56 0000003D B001                        mov al, 0x01     ; ICW4: 8086模式, 非缓冲, 正常EOI
+    57 0000003F EE                          out dx, al
+    58                                      
+    59                                      ; 保存并设置中断屏蔽字(只允许IR0)
+    60 00000040 B0FE                        mov al, 0xfe     ; 11111110B - 只开启IR0
+    61 00000042 EE                          out dx, al
+    62 00000043 A2[0400]                    mov [int_mask], al
+    63                                      
+    64                                      ; 初始LED状态
+    65 00000046 BA0008                      mov dx, 0x800
+    66 00000049 A0[0300]                    mov al, [led_state]
+    67 0000004C EE                          out dx, al
+    68                                      
+    69 0000004D FB                          sti              ; 开中断
+    70                                  
+    71                                  ; 主循环(等待中断)
+    72                                  main_loop:
+    73 0000004E F4                          hlt              ; 暂停CPU等待中断
+    74 0000004F E9FCFF                      jmp main_loop
+    75                                  
+    76 00000052 5555555555              DB 55H,55H,55H,55H,55H

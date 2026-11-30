@@ -1,0 +1,46 @@
+
+ Start  Stop   Length Name                   Class
+ 00000H 0046AH 0046BH _TEXT                  CODE
+ 0046CH 0053AH 000CFH _DATA                  DATA
+ 00540H 0093FH 00400H STACK                  STACK
+ 00940H 00940H 00000H CONST                  CONST
+ 00940H 00940H 00000H _BSS                   BSS
+
+ Origin   Group
+ 0000:0   DGROUP
+
+  Address         Publics by Name
+
+ 0000:0373       _MAIN
+ 0000:9876  Abs  __ACRTUSED
+ 0000:0492       _cs_adr
+ 0000:0491       _cx
+ 0000:0494       _ds_adr
+ 0000:0536       _end_flag
+ 0000:011E       _inp
+ 0000:0112       _outp
+ 0000:0132       _register_read
+ 0000:0496       _ss_adr
+ 0000:046C       _str
+ 0000:0216       _tiny_sprintf
+ 0000:0146       _uart_send
+ 0000:0170       _uart_str_send
+
+  Address         Publics by Value
+
+ 0000:0112       _outp
+ 0000:011E       _inp
+ 0000:0132       _register_read
+ 0000:0146       _uart_send
+ 0000:0170       _uart_str_send
+ 0000:0216       _tiny_sprintf
+ 0000:0373       _MAIN
+ 0000:046C       _str
+ 0000:0491       _cx
+ 0000:0492       _cs_adr
+ 0000:0494       _ds_adr
+ 0000:0496       _ss_adr
+ 0000:0536       _end_flag
+ 0000:9876  Abs  __ACRTUSED
+
+Program entry point at 0000:0100

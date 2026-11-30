@@ -1,0 +1,992 @@
+     1                                  ;--------------------------------------------------------------------------------------------
+     2                                  ;2017.9.24
+     3                                  ;编写串口输出数据字符串的程序
+     4                                  ;将系统的寄存器内容以16进制形式输出
+     5                                  ;-------------------------------------------------------------------------------------------
+     6                                  ;长按学习板上的K4，会在串口上打印出   key0 event happen!
+     7                                  ;-------------------------------------------------------------------------------------------
+     8                                  ;2017.9.15
+     9                                  ;用nasm重新写原来的代码
+    10                                  ;推出配套的《在做中学微机原理》课程，与所销售的硬件相配套
+    11                                  ;从第一行程序开教，一步一步带你走入神秘的8086世界。
+    12                                  ;
+    13                                  ;例程001
+    14                                  ;ex1.asm                     =example_1
+    15                                  ;8088启动,点亮系统板上的LED
+    16                                  ;重点在于正确使用程序编辑环境，nasm汇编方法，EEprom的烧写方法
+    17                                  ;
+    18                                  ;ex001----用下载到RAM中的程序，点亮系统板上的LED
+    19                                  ;8088.asm是汇编源程序
+    20                                  ;8088.bin是编译生成的可下载执行的最终代码
+    21                                  ;
+    22                                  ;编译很简单，双击make即可自动完成
+    23                                  ;
+    24                                  ;Notepad++是我计算机上Notepad++的快捷方式
+    25                                  ;---------------------------------------------------------------------------------------------
+    26                                  led_port      equ   800h
+    27                                  
+    28                                  led_port_2    equ   400h
+    29                                  
+    30                                  _8255_port3   equ   203h
+    31                                  _8255_porta   equ   200h
+    32                                  _8255_portb   equ   201h
+    33                                  _8255_portc   equ   202h
+    34                                  
+    35                                  ;---------------------------------------------------------------------------------------------
+    36                                  
+    37                                  %macro bit7_1  0
+    38                                        push ax
+    39                                        mov al,[dat_595]
+    40                                        OR al,10000000b
+    41                                  	  mov [dat_595],al
+    42                                  	  mov dx,led_port_2
+    43                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+    44                                  	  mov al,[dat_595]
+    45                                        OUT DX,AL
+    46                                  	  pop ax
+    47                                  %endmacro
+    48                                  
+    49                                  %macro bit7_0  0
+    50                                        push ax
+    51                                        mov al,[dat_595]
+    52                                        and al,01111111b
+    53                                  	  mov [dat_595],al
+    54                                  	  mov dx,led_port_2
+    55                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+    56                                  	  mov al,[dat_595]
+    57                                        OUT DX,AL
+    58                                  	  pop ax
+    59                                  %endmacro
+    60                                  
+    61                                  %macro bit6_1  0
+    62                                        push ax
+    63                                        mov al,[dat_595]
+    64                                        OR al,01000000b
+    65                                  	  mov [dat_595],al
+    66                                  	  mov dx,led_port_2
+    67                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+    68                                  	  mov al,[dat_595]
+    69                                        OUT DX,AL
+    70                                  	  pop ax
+    71                                  %endmacro
+    72                                  
+    73                                  %macro bit6_0  0
+    74                                        push ax
+    75                                        mov al,[dat_595]
+    76                                        and al,10111111b
+    77                                  	  mov [dat_595],al
+    78                                  	  mov dx,led_port_2
+    79                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+    80                                  	  mov al,[dat_595]
+    81                                        OUT DX,AL
+    82                                  	  pop ax
+    83                                  %endmacro
+    84                                  
+    85                                  
+    86                                  %macro bit5_1  0
+    87                                        push ax
+    88                                        mov al,[dat_595]
+    89                                        OR al,00100000b
+    90                                  	  mov [dat_595],al
+    91                                  	  mov dx,led_port_2
+    92                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+    93                                  	  mov al,[dat_595]
+    94                                        OUT DX,AL
+    95                                  	  pop ax
+    96                                  %endmacro
+    97                                  
+    98                                  %macro bit5_0  0
+    99                                        push ax
+   100                                        mov al,[dat_595]
+   101                                        and al,11011111b
+   102                                  	  mov [dat_595],al
+   103                                  	  mov dx,led_port_2
+   104                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+   105                                  	  mov al,[dat_595]
+   106                                        OUT DX,AL
+   107                                  	  pop ax
+   108                                  %endmacro
+   109                                  
+   110                                  
+   111                                  %macro bit4_1  0
+   112                                        push ax
+   113                                        mov al,[dat_595]
+   114                                        OR al,00010000b
+   115                                  	  mov [dat_595],al
+   116                                  	  mov dx,led_port_2
+   117                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+   118                                  	  mov al,[dat_595]
+   119                                        OUT DX,AL
+   120                                  	  pop ax
+   121                                  %endmacro
+   122                                  
+   123                                  %macro bit4_0  0
+   124                                        push ax
+   125                                        mov al,[dat_595]
+   126                                        and al,11101111b
+   127                                  	  mov [dat_595],al
+   128                                  	  mov dx,led_port_2
+   129                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+   130                                  	  mov al,[dat_595]
+   131                                        OUT DX,AL
+   132                                  	  pop ax
+   133                                  %endmacro
+   134                                  ;---------------------------------------------------
+   135                                  ;74hc595   PIN    define
+   136                                  ;---------------------------------------------------
+   137                                  ; %define  OEL_1     bit7_1    ;pin10   595
+   138                                  ; %define  OEL_0     bit7_0
+   139                                  ; %define  STCP_1    bit6_1    ;pin12   595
+   140                                  ; %define  STCP_0    bit6_0
+   141                                  ; %define  SHCP_1    bit5_1    ;pin12   595
+   142                                  ; %define  SHCP_0    bit5_0
+   143                                  ; %define  DI595     bit4_1    ;pin12   595
+   144                                  ; %define  DI595     bit4_0
+   145                                  
+   146                                  %define  OEL_1     bit6_1    ;pin10   595
+   147                                  %define  OEL_0     bit6_0
+   148                                  %define  STCP_1    bit7_1    ;pin12   595
+   149                                  %define  STCP_0    bit7_0
+   150                                  %define  SHCP_1    bit4_1    ;pin12   595
+   151                                  %define  SHCP_0    bit4_0
+   152                                  %define  DI595_1     bit5_1    ;pin12   595
+   153                                  %define  DI595_0     bit5_0
+   154                                  ;----------------------------------------------------
+   155                                  
+   156                                  
+   157                                    org  2000h      ;程序将由监控bios下载到内存RAM的地址（0000:2000）
+   158                                  start:
+   159                                        ;------------------------------------------------------
+   160                                  	  ;init part 
+   161                                  	  ;------------------------------------------------------
+   162 00000000 B80000                  	  mov ax,0
+   163 00000003 8ED8                    	  mov ds,ax
+   164 00000005 8ED0                    	  mov ss,ax
+   165 00000007 BCFF7F                  	  mov sp,7fffh
+   166                                  	  ;---------------------------------------------------------
+   167                                  	  ;8255 init
+   168                                  	  ;---------------------------------------------------------
+   169 0000000A E8B601                  	  call _8255_init
+   170                                  	  
+   171                                  	  ;mov al,[LED_CODE]
+   172                                  	  ;mov dx,_8255_porta
+   173                                  	  ;out dx,al
+   174                                  	  
+   175                                  	  ;mov al,0feh
+   176                                  	  ;mov dx,_8255_portb
+   177                                  	  ;out dx,al
+   178                                  	  
+   179                                  	  
+   180                                  	  
+   181                                  st001:	  
+   182 0000000D 90                            nop
+   183                                  	  ; mov ax,offset start
+   184                                  	  ; mov bx,seg start
+   185 0000000E 90                      	  nop
+   186                                  	  
+   187 0000000F E84902                  	  call nmi_init
+   188 00000012 E8B501                  	  call _8255_disp
+   189 00000015 E83302                  	  call _8255_key
+   190                                  	  ;---------------------------------------
+   191                                  	  ;output sp register
+   192                                  	  ;---------------------------------------
+   193 00000018 89E0                    	  mov ax,sp
+   194 0000001A A3[1405]                	  mov [x100],ax
+   195 0000001D E86402                  	  call data_out
+   196                                  	  
+   197 00000020 E8C802                  	  call reg_out
+   198                                  	  
+   199                                  	  ;-----------------------------------------------------
+   200                                  	  ;点亮系统板上的LED
+   201                                  	  ;-----------------------------------------------------
+   202                                  	  ;MOV DX,800H   ;800H是板子上8个LED的端口地址号
+   203 00000023 BA0008                  	  mov dx,led_port
+   204 00000026 B0AA                          MOV AL,0aaH   ;一亮一灭间隔点亮
+   205 00000028 EE                            OUT DX,AL
+   206                                  	  
+   207                                  	  ;mov dx,led_port_2
+   208                                        ;MOV AL,0f0H   ;一亮一灭间隔点亮
+   209                                        ;OUT DX,AL
+   210                                  	  
+   211                                  	  ; bit7_1 
+   212                                  	  ; call DELAY
+   213                                  	  ; bit7_0
+   214                                  	  ; call DELAY
+   215                                  	  ; bit7_1 
+   216                                  	  ; call DELAY
+   217                                  	  ; bit7_0
+   218                                  	  ; call DELAY
+   219                                  	  
+   220                                  	  ;bit7_1 
+   221                                  	  ;---------------------------------
+   222                                  	  ;OLE pin test
+   223                                  	  ;---------------------------------
+   224                                  	  OEL_1
+   225 00000029 50                  <1>  push ax
+   226 0000002A A0[BE05]            <1>  mov al,[dat_595]
+   227 0000002D 0C40                <1>  OR al,01000000b
+   228 0000002F A2[BE05]            <1>  mov [dat_595],al
+   229 00000032 BA0004              <1>  mov dx,led_port_2
+   230                              <1> 
+   231 00000035 A0[BE05]            <1>  mov al,[dat_595]
+   232 00000038 EE                  <1>  OUT DX,AL
+   233 00000039 58                  <1>  pop ax
+   234 0000003A E84C01                  	  call DELAY
+   235                                  	  ;bit7_0
+   236                                  	  OEL_0
+   237 0000003D 50                  <1>  push ax
+   238 0000003E A0[BE05]            <1>  mov al,[dat_595]
+   239 00000041 24BF                <1>  and al,10111111b
+   240 00000043 A2[BE05]            <1>  mov [dat_595],al
+   241 00000046 BA0004              <1>  mov dx,led_port_2
+   242                              <1> 
+   243 00000049 A0[BE05]            <1>  mov al,[dat_595]
+   244 0000004C EE                  <1>  OUT DX,AL
+   245 0000004D 58                  <1>  pop ax
+   246 0000004E E83801                  	  call DELAY
+   247                                  	  ;bit7_1 
+   248                                  	  OEL_1
+   249 00000051 50                  <1>  push ax
+   250 00000052 A0[BE05]            <1>  mov al,[dat_595]
+   251 00000055 0C40                <1>  OR al,01000000b
+   252 00000057 A2[BE05]            <1>  mov [dat_595],al
+   253 0000005A BA0004              <1>  mov dx,led_port_2
+   254                              <1> 
+   255 0000005D A0[BE05]            <1>  mov al,[dat_595]
+   256 00000060 EE                  <1>  OUT DX,AL
+   257 00000061 58                  <1>  pop ax
+   258 00000062 E82401                  	  call DELAY
+   259                                  	  ;bit7_0
+   260                                  	  OEL_0
+   261 00000065 50                  <1>  push ax
+   262 00000066 A0[BE05]            <1>  mov al,[dat_595]
+   263 00000069 24BF                <1>  and al,10111111b
+   264 0000006B A2[BE05]            <1>  mov [dat_595],al
+   265 0000006E BA0004              <1>  mov dx,led_port_2
+   266                              <1> 
+   267 00000071 A0[BE05]            <1>  mov al,[dat_595]
+   268 00000074 EE                  <1>  OUT DX,AL
+   269 00000075 58                  <1>  pop ax
+   270 00000076 E81001                  	  call DELAY
+   271                                  	  ;-----------------------------------
+   272                                  	  ;STCP  pin  test
+   273                                  	  ;-----------------------------------
+   274                                  	  STCP_1
+   275 00000079 50                  <1>  push ax
+   276 0000007A A0[BE05]            <1>  mov al,[dat_595]
+   277 0000007D 0C80                <1>  OR al,10000000b
+   278 0000007F A2[BE05]            <1>  mov [dat_595],al
+   279 00000082 BA0004              <1>  mov dx,led_port_2
+   280                              <1> 
+   281 00000085 A0[BE05]            <1>  mov al,[dat_595]
+   282 00000088 EE                  <1>  OUT DX,AL
+   283 00000089 58                  <1>  pop ax
+   284 0000008A E8FC00                  	  call DELAY
+   285                                  	  ;bit7_0
+   286                                  	  STCP_0
+   287 0000008D 50                  <1>  push ax
+   288 0000008E A0[BE05]            <1>  mov al,[dat_595]
+   289 00000091 247F                <1>  and al,01111111b
+   290 00000093 A2[BE05]            <1>  mov [dat_595],al
+   291 00000096 BA0004              <1>  mov dx,led_port_2
+   292                              <1> 
+   293 00000099 A0[BE05]            <1>  mov al,[dat_595]
+   294 0000009C EE                  <1>  OUT DX,AL
+   295 0000009D 58                  <1>  pop ax
+   296 0000009E E8E800                  	  call DELAY
+   297                                  	  ;bit7_1 
+   298                                  	  STCP_1
+   299 000000A1 50                  <1>  push ax
+   300 000000A2 A0[BE05]            <1>  mov al,[dat_595]
+   301 000000A5 0C80                <1>  OR al,10000000b
+   302 000000A7 A2[BE05]            <1>  mov [dat_595],al
+   303 000000AA BA0004              <1>  mov dx,led_port_2
+   304                              <1> 
+   305 000000AD A0[BE05]            <1>  mov al,[dat_595]
+   306 000000B0 EE                  <1>  OUT DX,AL
+   307 000000B1 58                  <1>  pop ax
+   308 000000B2 E8D400                  	  call DELAY
+   309                                  	  ;bit7_0
+   310                                  	  STCP_0
+   311 000000B5 50                  <1>  push ax
+   312 000000B6 A0[BE05]            <1>  mov al,[dat_595]
+   313 000000B9 247F                <1>  and al,01111111b
+   314 000000BB A2[BE05]            <1>  mov [dat_595],al
+   315 000000BE BA0004              <1>  mov dx,led_port_2
+   316                              <1> 
+   317 000000C1 A0[BE05]            <1>  mov al,[dat_595]
+   318 000000C4 EE                  <1>  OUT DX,AL
+   319 000000C5 58                  <1>  pop ax
+   320 000000C6 E8C000                  	  call DELAY
+   321                                  	  
+   322                                  	  ;-----------------------------------
+   323                                  	  ;SHCP  pin  test
+   324                                  	  ;-----------------------------------
+   325                                  	  SHCP_1
+   326 000000C9 50                  <1>  push ax
+   327 000000CA A0[BE05]            <1>  mov al,[dat_595]
+   328 000000CD 0C10                <1>  OR al,00010000b
+   329 000000CF A2[BE05]            <1>  mov [dat_595],al
+   330 000000D2 BA0004              <1>  mov dx,led_port_2
+   331                              <1> 
+   332 000000D5 A0[BE05]            <1>  mov al,[dat_595]
+   333 000000D8 EE                  <1>  OUT DX,AL
+   334 000000D9 58                  <1>  pop ax
+   335 000000DA E8AC00                  	  call DELAY
+   336                                  	  ;bit7_0
+   337                                  	  SHCP_0
+   338 000000DD 50                  <1>  push ax
+   339 000000DE A0[BE05]            <1>  mov al,[dat_595]
+   340 000000E1 24EF                <1>  and al,11101111b
+   341 000000E3 A2[BE05]            <1>  mov [dat_595],al
+   342 000000E6 BA0004              <1>  mov dx,led_port_2
+   343                              <1> 
+   344 000000E9 A0[BE05]            <1>  mov al,[dat_595]
+   345 000000EC EE                  <1>  OUT DX,AL
+   346 000000ED 58                  <1>  pop ax
+   347 000000EE E89800                  	  call DELAY
+   348                                  	  ;bit7_1 
+   349                                  	  SHCP_1
+   350 000000F1 50                  <1>  push ax
+   351 000000F2 A0[BE05]            <1>  mov al,[dat_595]
+   352 000000F5 0C10                <1>  OR al,00010000b
+   353 000000F7 A2[BE05]            <1>  mov [dat_595],al
+   354 000000FA BA0004              <1>  mov dx,led_port_2
+   355                              <1> 
+   356 000000FD A0[BE05]            <1>  mov al,[dat_595]
+   357 00000100 EE                  <1>  OUT DX,AL
+   358 00000101 58                  <1>  pop ax
+   359 00000102 E88400                  	  call DELAY
+   360                                  	  ;bit7_0
+   361                                  	  SHCP_0
+   362 00000105 50                  <1>  push ax
+   363 00000106 A0[BE05]            <1>  mov al,[dat_595]
+   364 00000109 24EF                <1>  and al,11101111b
+   365 0000010B A2[BE05]            <1>  mov [dat_595],al
+   366 0000010E BA0004              <1>  mov dx,led_port_2
+   367                              <1> 
+   368 00000111 A0[BE05]            <1>  mov al,[dat_595]
+   369 00000114 EE                  <1>  OUT DX,AL
+   370 00000115 58                  <1>  pop ax
+   371 00000116 E87000                  	  call DELAY
+   372                                  	  
+   373                                  	  ;-----------------------------------
+   374                                  	  ;DI595 pin  test
+   375                                  	  ;-----------------------------------
+   376                                  	  DI595_1
+   377 00000119 50                  <1>  push ax
+   378 0000011A A0[BE05]            <1>  mov al,[dat_595]
+   379 0000011D 0C20                <1>  OR al,00100000b
+   380 0000011F A2[BE05]            <1>  mov [dat_595],al
+   381 00000122 BA0004              <1>  mov dx,led_port_2
+   382                              <1> 
+   383 00000125 A0[BE05]            <1>  mov al,[dat_595]
+   384 00000128 EE                  <1>  OUT DX,AL
+   385 00000129 58                  <1>  pop ax
+   386 0000012A E85C00                  	  call DELAY
+   387                                  	  ;bit7_0
+   388                                  	  DI595_0
+   389 0000012D 50                  <1>  push ax
+   390 0000012E A0[BE05]            <1>  mov al,[dat_595]
+   391 00000131 24DF                <1>  and al,11011111b
+   392 00000133 A2[BE05]            <1>  mov [dat_595],al
+   393 00000136 BA0004              <1>  mov dx,led_port_2
+   394                              <1> 
+   395 00000139 A0[BE05]            <1>  mov al,[dat_595]
+   396 0000013C EE                  <1>  OUT DX,AL
+   397 0000013D 58                  <1>  pop ax
+   398 0000013E E84800                  	  call DELAY
+   399                                  	  ;bit7_1 
+   400                                  	  DI595_1
+   401 00000141 50                  <1>  push ax
+   402 00000142 A0[BE05]            <1>  mov al,[dat_595]
+   403 00000145 0C20                <1>  OR al,00100000b
+   404 00000147 A2[BE05]            <1>  mov [dat_595],al
+   405 0000014A BA0004              <1>  mov dx,led_port_2
+   406                              <1> 
+   407 0000014D A0[BE05]            <1>  mov al,[dat_595]
+   408 00000150 EE                  <1>  OUT DX,AL
+   409 00000151 58                  <1>  pop ax
+   410 00000152 E83400                  	  call DELAY
+   411                                  	  ;bit7_0
+   412                                  	  DI595_0
+   413 00000155 50                  <1>  push ax
+   414 00000156 A0[BE05]            <1>  mov al,[dat_595]
+   415 00000159 24DF                <1>  and al,11011111b
+   416 0000015B A2[BE05]            <1>  mov [dat_595],al
+   417 0000015E BA0004              <1>  mov dx,led_port_2
+   418                              <1> 
+   419 00000161 A0[BE05]            <1>  mov al,[dat_595]
+   420 00000164 EE                  <1>  OUT DX,AL
+   421 00000165 58                  <1>  pop ax
+   422 00000166 E82000                  	  call DELAY
+   423                                  	  
+   424                                  	  
+   425                                  	  ; bit6_1 
+   426                                  	  ; call DELAY
+   427                                  	  ; bit6_0
+   428                                  	  ; call DELAY
+   429                                  	  ; bit6_1 
+   430                                  	  ; call DELAY
+   431                                  	  ; bit6_0
+   432                                  	  ; call DELAY
+   433                                  	  
+   434                                  	  
+   435                                  	  
+   436                                  	  
+   437                                  	  
+   438                                  	  ;MOV DX,800H   ;800H是板子上8个LED的端口地址号
+   439 00000169 BA0008                  	  mov dx,led_port
+   440 0000016C B000                          MOV AL,00H   ;一亮一灭间隔点亮
+   441 0000016E EE                            OUT DX,AL
+   442                                  	  
+   443 0000016F E81700                  	  call DELAY
+   444                                  	  
+   445 00000172 B424                    	  mov ah,'$'
+   446 00000174 E82400                  	  call SEND
+   447                                  	  
+   448                                  	 ; lea di,STR1   ;nasm编译器不认
+   449 00000177 BF[9C04]                	  mov di, STR1
+   450 0000017A E83100                  	  CALL STR_OUT
+   451                                  	  
+   452 0000017D BF[BE04]                	  mov di, STR3
+   453 00000180 E82B00                  	  CALL STR_OUT
+   454                                  	  
+   455                                  	  ;mov al,01010101b
+   456                                  	  ;mov al,0f0h;
+   457                                        ;out 25H,al
+   458                                  	  ;hlt
+   459 00000183 E987FE                  	  jmp st001
+   460 00000186 E977FE                  	  jmp start
+   461                                  	 
+   462                                  ;------------------------------------------------------------	 
+   463                                  ;	  DELAY  PROC NEAR   
+   464                                  ;------------------------------------------------------------
+   465                                      ;push
+   466                                  DELAY:
+   467 00000189 51                          PUSH CX
+   468 0000018A 53                          PUSH BX
+   469 0000018B 90                          NOP
+   470 0000018C 90                          NOP   
+   471 0000018D BB0A00                      mov bx,10
+   472                                   del1:
+   473 00000190 B9FA16                      mov cx,5882
+   474                                   del2:
+   475 00000193 E2FE                        loop del2
+   476 00000195 4B                          dec bx
+   477 00000196 75F8                        jnz del1
+   478                                      ;pop cx
+   479                                      ;pop bx  
+   480                                  
+   481 00000198 5B                          POP BX
+   482 00000199 59                          POP CX
+   483                                      
+   484 0000019A C3                          RET
+   485                                  	
+   486                                  	
+   487                                  ;-------------------------------------------
+   488                                  ;pc16550  uart  send by AH
+   489                                  ;-------------------------------------------
+   490                                  
+   491                                  LSTAT     EQU 1F5H
+   492                                  DAT_165   EQU 1F0H
+   493                                  
+   494                                  SEND:   ;   PROC  NEAR
+   495 0000019B 52                          push dx
+   496 0000019C 50                      	push ax
+   497                                      
+   498 0000019D BAF501                  	MOV DX,LSTAT
+   499                                  WAITx:
+   500 000001A0 EC                          IN AL,DX
+   501 000001A1 A820                        TEST AL,20H
+   502 000001A3 74FB                        JZ  WAITx  
+   503                                      
+   504 000001A5 88E0                        MOV AL,AH
+   505 000001A7 BAF001                      MOV DX,DAT_165
+   506 000001AA EE                          OUT DX,AL
+   507                                  	
+   508 000001AB 58                      	pop ax
+   509 000001AC 5A                      	pop dx
+   510 000001AD C3                          RET
+   511                                  ;SEND  ENDP   
+   512                                  
+   513                                  ;-------------------------------------------
+   514                                  ;串口打印字符串
+   515                                  ;-------------------------------------------
+   516                                  
+   517                                  STR_OUT :;   PROC  NEAR
+   518 000001AE 90                              nop; LEA DI,STR1
+   519 000001AF 50                      		push ax
+   520 000001B0 57                      		push di
+   521                                  STR_LOOP:
+   522                                           ;MOV AH,BYTE PTR [DI]
+   523 000001B1 8A25                    		 mov ah,byte [di]
+   524 000001B3 80FC24                           CMP AH,'$'
+   525 000001B6 7407                             JZ STR_EXIT
+   526 000001B8 E8E0FF                           CALL SEND
+   527 000001BB 47                               INC DI
+   528 000001BC E9F2FF                           JMP STR_LOOP
+   529                                  
+   530 000001BF 90                      STR_EXIT: NOP  
+   531 000001C0 5F                               pop di
+   532 000001C1 58                               pop ax		 
+   533 000001C2 C3                                RET
+   534                                  		  
+   535                                  ;-----------------------------
+   536                                  ;8255 init
+   537                                  ;-----------------------------
+   538                                  _8255_init:
+   539                                         ;mov dx,203h
+   540 000001C3 BA0302                  	   mov dx, _8255_port3
+   541                                         ;mov al,80h
+   542 000001C6 B089                           mov al,89h;port a,b  as output  port c as input
+   543 000001C8 EE                             out dx,al  
+   544 000001C9 C3                      	   ret
+   545                                  	   
+   546                                  _8255_disp:
+   547                                        ;bit 0
+   548 000001CA A0[F904]                	  mov al,[LED_CODE]
+   549 000001CD BA0002                  	  mov dx,_8255_porta
+   550 000001D0 EE                      	  out dx,al
+   551                                  	  
+   552                                  	  ;mov al,0feh
+   553 000001D1 B0FE                    	  mov al, 011111110b
+   554 000001D3 BA0102                  	  mov dx,_8255_portb
+   555 000001D6 EE                      	  out dx,al
+   556 000001D7 E8AFFF                  	  call DELAY
+   557                                  	   ;bit 1
+   558 000001DA A0[FA04]                	  mov al,[LED_CODE+1]
+   559 000001DD BA0002                  	  mov dx,_8255_porta
+   560 000001E0 EE                      	  out dx,al
+   561                                  	  
+   562                                  	  ;mov al,0feh
+   563 000001E1 B0FD                    	  mov al, 011111101b
+   564 000001E3 BA0102                  	  mov dx,_8255_portb
+   565 000001E6 EE                      	  out dx,al
+   566 000001E7 E89FFF                  	  call DELAY
+   567                                  	  
+   568                                  	   ;bit 2
+   569 000001EA A0[FB04]                	  mov al,[LED_CODE+2]
+   570 000001ED BA0002                  	  mov dx,_8255_porta
+   571 000001F0 EE                      	  out dx,al
+   572                                  	  
+   573                                  	  ;mov al,0feh
+   574 000001F1 B0FB                    	  mov al, 011111011b
+   575 000001F3 BA0102                  	  mov dx,_8255_portb
+   576 000001F6 EE                      	  out dx,al
+   577 000001F7 E88FFF                  	  call DELAY
+   578                                  	  
+   579                                  	    ;bit 3
+   580 000001FA A0[FC04]                	  mov al,[LED_CODE+3]
+   581 000001FD BA0002                  	  mov dx,_8255_porta
+   582 00000200 EE                      	  out dx,al
+   583                                  	  
+   584                                  	  ;mov al,0feh
+   585 00000201 B0F7                    	  mov al, 011110111b
+   586 00000203 BA0102                  	  mov dx,_8255_portb
+   587 00000206 EE                      	  out dx,al
+   588 00000207 E87FFF                  	  call DELAY
+   589                                  	  
+   590                                  	  ;bit 4
+   591 0000020A A0[FD04]                	  mov al,[LED_CODE+4]
+   592 0000020D BA0002                  	  mov dx,_8255_porta
+   593 00000210 EE                      	  out dx,al
+   594                                  	  
+   595                                  	  ;mov al,0feh
+   596 00000211 B0EF                    	  mov al, 011101111b
+   597 00000213 BA0102                  	  mov dx,_8255_portb
+   598 00000216 EE                      	  out dx,al
+   599 00000217 E86FFF                  	  call DELAY
+   600                                  	  
+   601                                  	  ;bit 5
+   602 0000021A A0[FE04]                	  mov al,[LED_CODE+5]
+   603 0000021D BA0002                  	  mov dx,_8255_porta
+   604 00000220 EE                      	  out dx,al
+   605                                  	  
+   606                                  	  ;mov al,0feh
+   607 00000221 B0DF                    	  mov al, 011011111b
+   608 00000223 BA0102                  	  mov dx,_8255_portb
+   609 00000226 EE                      	  out dx,al
+   610 00000227 E85FFF                  	  call DELAY
+   611                                  	  
+   612                                  	  ;bit 6
+   613 0000022A A0[FF04]                	  mov al,[LED_CODE+6]
+   614 0000022D BA0002                  	  mov dx,_8255_porta
+   615 00000230 EE                      	  out dx,al
+   616                                  	  
+   617                                  	  ;mov al,0feh
+   618 00000231 B0BF                    	  mov al, 010111111b
+   619 00000233 BA0102                  	  mov dx,_8255_portb
+   620 00000236 EE                      	  out dx,al
+   621 00000237 E84FFF                  	  call DELAY
+   622                                  	  
+   623                                  	  ;bit 7
+   624 0000023A A0[0005]                	  mov al,[LED_CODE+7]
+   625 0000023D BA0002                  	  mov dx,_8255_porta
+   626 00000240 EE                      	  out dx,al
+   627                                  	  
+   628                                  	  ;mov al,0feh
+   629 00000241 B07F                    	  mov al, 001111111b
+   630 00000243 BA0102                  	  mov dx,_8255_portb
+   631 00000246 EE                      	  out dx,al
+   632 00000247 E83FFF                  	  call DELAY
+   633 0000024A C3                      	  ret
+   634                                  	  
+   635                                  	  ;------------------------------------------
+   636                                  	  ;8255 key
+   637                                  	  ;------------------------------------------
+   638                                    _8255_key:     
+   639 0000024B BA0202                         MOV DX,202H
+   640 0000024E EC                             IN AL,DX
+   641 0000024F A801                           TEST AL,01H
+   642 00000251 7506                           JNZ NO_KEY
+   643                                         ;INC KEY_CNT
+   644 00000253 BF[D604]                	   mov di, STR4
+   645 00000256 E855FF                  	   CALL STR_OUT
+   646                                         NO_KEY:
+   647 00000259 90                      	       NOP
+   648 0000025A C3                      	   ret
+   649                                  	   
+   650                                  	   ;---------------------------------------------
+   651                                  	   ;NMI  init
+   652                                  	   ;---------------------------------------------
+   653                                  	   nmi_init:
+   654 0000025B 06                      	            push es
+   655 0000025C 31C0                    	            xor ax,ax
+   656 0000025E 8EC0                    				mov es,ax
+   657 00000260 B002                    				mov al,02h
+   658 00000262 30E4                    				xor ah,ah
+   659 00000264 D1E0                    				shl ax,1
+   660 00000266 D1E0                    				shl ax,1
+   661 00000268 89C6                    				mov si,ax
+   662 0000026A B8[7A02]                				mov ax,nmi_isr
+   663 0000026D 268904                  				mov [es:si],ax
+   664 00000270 46                      				inc si
+   665 00000271 46                      				inc si
+   666 00000272 8CCB                    				mov bx,cs
+   667 00000274 26891C                  				mov [es:si],bx
+   668 00000277 07                      				pop es
+   669 00000278 90                      	            nop
+   670 00000279 C3                      	            ret
+   671                                  	   ;---------------------------------------------
+   672                                         ;NMI  ISR
+   673                                         ;---------------------------------------------
+   674                                         nmi_isr:
+   675 0000027A 57                      	          push di
+   676 0000027B 90                                    nop 
+   677 0000027C BF[EB04]                			  mov di, STR5
+   678 0000027F E82CFF                  	          CALL STR_OUT
+   679 00000282 5F                      			  pop di
+   680 00000283 CF                                    iret
+   681                                  			  
+   682                                  	  ;-----------------------------------------------
+   683                                  	  ;data_out
+   684                                  	  ;-----------------------------------------------
+   685                                  	  data_out:
+   686 00000284 57                      	         push di
+   687 00000285 50                      			 push ax
+   688 00000286 90                      	         nop
+   689                                  			 ;--------------------------------------
+   690                                  			 ;bit0
+   691 00000287 B80F00                  			 mov ax,000fh
+   692 0000028A 2306[1405]              			 and ax,[x100]
+   693 0000028E 3C09                    			 cmp al,9
+   694 00000290 7705                    			 ja  p001
+   695 00000292 0430                    			 add al,'0'
+   696 00000294 E90200                  			 jmp p002
+   697                                  	      p001:
+   698 00000297 0437                    		     add al,37H
+   699 00000299 90                      		  p002:nop
+   700 0000029A A2[1005]                			 mov [temp1],al
+   701                                  			 ;bit1
+   702 0000029D B8F000                  			 mov ax,00f0h
+   703 000002A0 2306[1405]              			 and ax,[x100]
+   704 000002A4 C1E804                  			 shr ax,4
+   705                                  			 ;add al,30h
+   706 000002A7 3C09                    			 cmp al,9
+   707 000002A9 7705                    			 ja  p003
+   708 000002AB 0430                    			 add al,'0'
+   709 000002AD E90200                  			 jmp p004
+   710                                  	      p003:
+   711 000002B0 0437                    		     add al,37H
+   712 000002B2 90                      		  p004:nop
+   713                                  			; mov [temp1],al
+   714 000002B3 A2[1105]                			 mov [temp2],al
+   715                                  			 ;bit2
+   716 000002B6 B8000F                  			 mov ax,0f00h
+   717 000002B9 2306[1405]              			 and ax,[x100]
+   718 000002BD C1E808                  			 shr ax,8
+   719                                  			 ;add al,30h
+   720 000002C0 3C09                    			 cmp al,9
+   721 000002C2 7705                    			 ja  p005
+   722 000002C4 0430                    			 add al,'0'
+   723 000002C6 E90200                  			 jmp p006
+   724                                  	      p005:
+   725 000002C9 0437                    		     add al,37H
+   726 000002CB 90                      		  p006:nop
+   727                                  			 ;mov [temp1],al
+   728 000002CC A2[1205]                			 mov [temp3],al
+   729                                  			  ;bit3
+   730 000002CF B800F0                  			 mov ax,0f000h
+   731 000002D2 2306[1405]              			 and ax,[x100]
+   732 000002D6 C1E80C                  			 shr ax,12
+   733                                  			; add al,30h
+   734 000002D9 3C09                    			 cmp al,9
+   735 000002DB 7705                    			 ja  p007
+   736 000002DD 0430                    			 add al,'0'
+   737 000002DF E90200                  			 jmp p008
+   738                                  	      p007:
+   739 000002E2 0437                    		     add al,37H
+   740 000002E4 90                      		  p008:nop
+   741                                  			 ;mov [temp1],al
+   742 000002E5 A2[1305]                			 mov [temp4],al
+   743                                  			 ;--------------------------------------
+   744                                  			 ; mov al,[temp1]
+   745                                  			 ; mov [temp+8],al
+   746                                  			 ; mov al,[temp2]
+   747                                  			 ; mov [temp+7],al
+   748                                  			 ; mov al,[temp3]
+   749                                  			 ; mov [temp+6],al
+   750                                  			 ; mov al,[temp4]
+   751                                  			 ; mov [temp+5],al
+   752                                  			 ;--------------------------------------
+   753                                  			 ; mov di,temp
+   754                                  			 ; call STR_OUT
+   755 000002E8 58                      			 pop ax
+   756 000002E9 5F                      			 pop  di
+   757 000002EA C3                      			 ret
+   758                                  	  
+   759                                  ;STR_OUT   ENDP
+   760                                     ;---------------------------------------------
+   761                                     ;register out
+   762                                     ;---------------------------------------------
+   763                                     reg_out:
+   764 000002EB 90                                 nop
+   765 000002EC BF[1605]                		   mov di,reg_str
+   766 000002EF E8BCFE                  		   call STR_OUT
+   767                                  		   ;---------------------------------------------------
+   768                                  		   ;mov ax,5678h
+   769 000002F2 A3[1405]                		   mov [x100],ax
+   770 000002F5 E88CFF                  		   call data_out
+   771 000002F8 A0[1305]                		   mov al,[temp4]
+   772 000002FB A2[4805]                		   mov [ax_str+3],al
+   773 000002FE A0[1205]                		   mov al,[temp3]
+   774 00000301 A2[4905]                		   mov [ax_str+4],al
+   775 00000304 A0[1105]                		   mov al,[temp2]
+   776 00000307 A2[4A05]                		   mov [ax_str+5],al
+   777 0000030A A0[1005]                		   mov al,[temp1]
+   778 0000030D A2[4B05]                		   mov [ax_str+6],al 
+   779 00000310 BF[4505]                		   mov di,ax_str
+   780 00000313 E898FE                  		   call STR_OUT
+   781                                  		   ;-----------------------------------------------------
+   782 00000316 891E[1405]              		   mov [x100],bx
+   783 0000031A E867FF                  		   call data_out
+   784 0000031D A0[1305]                		   mov al,[temp4]
+   785 00000320 A2[5305]                		   mov [bx_str+3],al
+   786 00000323 A0[1205]                		   mov al,[temp3]
+   787 00000326 A2[5405]                		   mov [bx_str+4],al
+   788 00000329 A0[1105]                		   mov al,[temp2]
+   789 0000032C A2[5505]                		   mov [bx_str+5],al
+   790 0000032F A0[1005]                		   mov al,[temp1]
+   791 00000332 A2[5605]                		   mov [bx_str+6],al 
+   792 00000335 BF[5005]                		   mov di,bx_str
+   793 00000338 E873FE                  		   call STR_OUT
+   794                                  		  ;------------------------------------------------------- 
+   795 0000033B 890E[1405]              		   mov [x100],cx
+   796 0000033F E842FF                  		   call data_out
+   797 00000342 A0[1305]                		   mov al,[temp4]
+   798 00000345 A2[5E05]                		   mov [cx_str+3],al
+   799 00000348 A0[1205]                		   mov al,[temp3]
+   800 0000034B A2[5F05]                		   mov [cx_str+4],al
+   801 0000034E A0[1105]                		   mov al,[temp2]
+   802 00000351 A2[6005]                		   mov [cx_str+5],al
+   803 00000354 A0[1005]                		   mov al,[temp1]
+   804 00000357 A2[6105]                		   mov [cx_str+6],al 
+   805 0000035A BF[5B05]                		   mov di,cx_str
+   806 0000035D E84EFE                  		   call STR_OUT
+   807                                  		  ;------------------------------------------------------- 
+   808 00000360 8916[1405]              		   mov [x100],dx
+   809 00000364 E81DFF                  		   call data_out
+   810 00000367 A0[1305]                		   mov al,[temp4]
+   811 0000036A A2[6905]                		   mov [dx_str+3],al
+   812 0000036D A0[1205]                		   mov al,[temp3]
+   813 00000370 A2[6A05]                		   mov [dx_str+4],al
+   814 00000373 A0[1105]                		   mov al,[temp2]
+   815 00000376 A2[6B05]                		   mov [dx_str+5],al
+   816 00000379 A0[1005]                		   mov al,[temp1]
+   817 0000037C A2[6C05]                		   mov [dx_str+6],al 
+   818 0000037F BF[6605]                		   mov di,dx_str
+   819 00000382 E829FE                  		   call STR_OUT
+   820                                  		  ;-------------------------------------------------------- 
+   821 00000385 8CC8                    		   mov ax,cs
+   822 00000387 A3[1405]                		   mov [x100],ax
+   823 0000038A E8F7FE                  		   call data_out
+   824 0000038D A0[1305]                		   mov al,[temp4]
+   825 00000390 A2[7405]                		   mov [cs_str+3],al
+   826 00000393 A0[1205]                		   mov al,[temp3]
+   827 00000396 A2[7505]                		   mov [cs_str+4],al
+   828 00000399 A0[1105]                		   mov al,[temp2]
+   829 0000039C A2[7605]                		   mov [cs_str+5],al
+   830 0000039F A0[1005]                		   mov al,[temp1]
+   831 000003A2 A2[7705]                		   mov [cs_str+6],al 
+   832 000003A5 BF[7105]                		   mov di,cs_str
+   833 000003A8 E803FE                  		   call STR_OUT
+   834                                  		   ;-------------------------------------------------------
+   835 000003AB 8CD8                    		   mov ax,ds
+   836 000003AD A3[1405]                		   mov [x100],ax
+   837 000003B0 E8D1FE                  		   call data_out
+   838 000003B3 A0[1305]                		   mov al,[temp4]
+   839 000003B6 A2[7F05]                		   mov [ds_str+3],al
+   840 000003B9 A0[1205]                		   mov al,[temp3]
+   841 000003BC A2[8005]                		   mov [ds_str+4],al
+   842 000003BF A0[1105]                		   mov al,[temp2]
+   843 000003C2 A2[8105]                		   mov [ds_str+5],al
+   844 000003C5 A0[1005]                		   mov al,[temp1]
+   845 000003C8 A2[8205]                		   mov [ds_str+6],al 
+   846 000003CB BF[7C05]                		   mov di,ds_str
+   847 000003CE E8DDFD                  		   call STR_OUT
+   848                                  		   ;-------------------------------------------------------
+   849 000003D1 8CD0                    		   mov ax,ss
+   850 000003D3 A3[1405]                		   mov [x100],ax
+   851 000003D6 E8ABFE                  		   call data_out
+   852 000003D9 A0[1305]                		   mov al,[temp4]
+   853 000003DC A2[8A05]                		   mov [ss_str+3],al
+   854 000003DF A0[1205]                		   mov al,[temp3]
+   855 000003E2 A2[8B05]                		   mov [ss_str+4],al
+   856 000003E5 A0[1105]                		   mov al,[temp2]
+   857 000003E8 A2[8C05]                		   mov [ss_str+5],al
+   858 000003EB A0[1005]                		   mov al,[temp1]
+   859 000003EE A2[8D05]                		   mov [ss_str+6],al 
+   860 000003F1 BF[8705]                		   mov di,ss_str
+   861 000003F4 E8B7FD                  		   call STR_OUT
+   862                                  		   	   
+   863                                  		  ;-------------------------------------------------------- 
+   864 000003F7 8CC0                    		   mov ax,es
+   865 000003F9 A3[1405]                		   mov [x100],ax
+   866 000003FC E885FE                  		   call data_out
+   867 000003FF A0[1305]                		   mov al,[temp4]
+   868 00000402 A2[9505]                		   mov [es_str+3],al
+   869 00000405 A0[1205]                		   mov al,[temp3]
+   870 00000408 A2[9605]                		   mov [es_str+4],al
+   871 0000040B A0[1105]                		   mov al,[temp2]
+   872 0000040E A2[9705]                		   mov [es_str+5],al
+   873 00000411 A0[1005]                		   mov al,[temp1]
+   874 00000414 A2[9805]                		   mov [es_str+6],al 
+   875 00000417 BF[9205]                		   mov di,es_str
+   876 0000041A E891FD                  		   call STR_OUT
+   877                                  		   ;-----------------------------------------------------------
+   878 0000041D 89E0                    		   mov ax,sp
+   879 0000041F A3[1405]                		   mov [x100],ax
+   880 00000422 E85FFE                  		   call data_out
+   881 00000425 A0[1305]                		   mov al,[temp4]
+   882 00000428 A2[A005]                		   mov [sp_str+3],al
+   883 0000042B A0[1205]                		   mov al,[temp3]
+   884 0000042E A2[A105]                		   mov [sp_str+4],al
+   885 00000431 A0[1105]                		   mov al,[temp2]
+   886 00000434 A2[A205]                		   mov [sp_str+5],al
+   887 00000437 A0[1005]                		   mov al,[temp1]
+   888 0000043A A2[A305]                		   mov [sp_str+6],al 
+   889 0000043D BF[9D05]                		   mov di,sp_str
+   890 00000440 E86BFD                  		   call STR_OUT
+   891                                  		   ;-----------------------------------------------------------
+   892 00000443 B8[0000]                		   mov ax,start
+   893 00000446 A3[1405]                		   mov [x100],ax
+   894 00000449 E838FE                  		   call data_out
+   895 0000044C A0[1305]                		   mov al,[temp4]
+   896 0000044F A2[AB05]                		   mov [ip_str+3],al
+   897 00000452 A0[1205]                		   mov al,[temp3]
+   898 00000455 A2[AC05]                		   mov [ip_str+4],al
+   899 00000458 A0[1105]                		   mov al,[temp2]
+   900 0000045B A2[AD05]                		   mov [ip_str+5],al
+   901 0000045E A0[1005]                		   mov al,[temp1]
+   902 00000461 A2[AE05]                		   mov [ip_str+6],al 
+   903 00000464 BF[A805]                		   mov di,ip_str
+   904 00000467 E844FD                  		   call STR_OUT
+   905                                  		   ;-----------------------------------------------------------
+   906                                  		   ;inc [cnt_55]
+   907 0000046A A1[BF05]                		   mov ax,[cnt_55]
+   908 0000046D 40                      		   inc ax
+   909 0000046E A3[BF05]                		   mov [cnt_55],ax
+   910 00000471 A3[1405]                		   mov [x100],ax
+   911 00000474 E80DFE                  		   call data_out
+   912 00000477 A0[1305]                		   mov al,[temp4]
+   913 0000047A A2[B605]                		   mov [cnt_55_str+3],al
+   914 0000047D A0[1205]                		   mov al,[temp3]
+   915 00000480 A2[B705]                		   mov [cnt_55_str+4],al
+   916 00000483 A0[1105]                		   mov al,[temp2]
+   917 00000486 A2[B805]                		   mov [cnt_55_str+5],al
+   918 00000489 A0[1005]                		   mov al,[temp1]
+   919 0000048C A2[B905]                		   mov [cnt_55_str+6],al 
+   920 0000048F BF[B305]                		   mov di,cnt_55_str
+   921 00000492 E819FD                  		   call STR_OUT
+   922                                  		   
+   923                                  		   ;-----------------------------------------------------------
+   924 00000495 BF[1605]                		   mov di,reg_str
+   925 00000498 E813FD                  		   call STR_OUT
+   926 0000049B C3                                 ret
+   927                                     ;----------------------------------------------
+   928 0000049C 69383038382D48454C-         STR1  DB 'i8088-HELLO boy or girl!' ,13,10,'$'
+   929 000004A5 4C4F20626F79206F72-
+   930 000004AE 206769726C210D0A24 
+   931 000004B7 0A0D20200D0A24              STR2  DB  0AH,0DH,'  ',0dh,0ah,'$'   	
+   932 000004BE 65783030352D2D2D38-     	STR3  db 'ex005---8255 key demo',13,10,'$'
+   933 000004C7 323535206B65792064-
+   934 000004D0 656D6F0D0A24       
+   935 000004D6 6B657930206576656E-     	STR4  db  'key0 event happen!',13,10,'$'
+   936 000004DF 742068617070656E21-
+   937 000004E8 0D0A24             
+   938 000004EB 6E6D69206861707065-     	STR5  db  'nmi happen!',13,10,'$'
+   939 000004F4 6E210D0A24         
+   940                                  	
+   941 000004F9 C0F9A4B0999282F880-     	LED_CODE  db 0C0h,0F9h,0A4H,0B0H,99H,92H,82H,0F8H,80H,90H
+   942 00000502 90                 
+   943                                  	
+   944 00000503 74656D703D31323334-     	temp  db 'temp=1234h',13,10,'$'
+   945 0000050C 680D0A24           
+   946 00000510 61                      	temp1 db 'a'
+   947 00000511 62                          temp2 db  'b'
+   948 00000512 63                          temp3 db   'c'
+   949 00000513 64                          temp4 db  'd'	
+   950 00000514 CDAB                        x100  dw   0ABCDh 
+   951                                  	
+   952 00000516 2D2D2D2D2D2D2D2D2D-     	reg_str  db  '----------8088 CPU Register Out-------------',13,10,'$' 
+   953 0000051F 2D3830383820435055-
+   954 00000528 205265676973746572-
+   955 00000531 204F75742D2D2D2D2D-
+   956 0000053A 2D2D2D2D2D2D2D2D0D-
+   957 00000543 0A24               
+   958 00000545 41583D31323334680D-     	ax_str  db  'AX=1234h',13,10,'$' 
+   959 0000054E 0A24               
+   960 00000550 42583D35363738680D-     	bx_str  db  'BX=5678h',13,10,'$' 
+   961 00000559 0A24               
+   962 0000055B 43583D41424344680D-     	cx_str  db  'CX=ABCDh',13,10,'$' 
+   963 00000564 0A24               
+   964 00000566 44583D45463030680D-     	dx_str  db  'DX=EF00h',13,10,'$' 
+   965 0000056F 0A24               
+   966 00000571 43533D31323334680D-     	cs_str  db  'CS=1234h',13,10,'$' 
+   967 0000057A 0A24               
+   968 0000057C 44533D35363738680D-     	ds_str  db  'DS=5678h',13,10,'$' 
+   969 00000585 0A24               
+   970 00000587 53533D41424344680D-     	ss_str  db  'SS=ABCDh',13,10,'$' 
+   971 00000590 0A24               
+   972 00000592 45533D45463030680D-     	es_str  db  'ES=EF00h',13,10,'$' 
+   973 0000059B 0A24               
+   974 0000059D 53503D45463030680D-     	sp_str  db  'SP=EF00h',13,10,'$' 
+   975 000005A6 0A24               
+   976 000005A8 49503D45463030680D-     	ip_str  db  'IP=EF00h',13,10,'$' 
+   977 000005B1 0A24               
+   978                                  	
+   979                                  	
+   980 000005B3 783D3D30303030680D-     	cnt_55_str    db  'x==0000h',13,10,'$'
+   981 000005BC 0A24               
+   982                                  	
+   983                                  	
+   984 000005BE 00                      	dat_595   db  00h
+   985 000005BF 0000                    	cnt_55    dw  0000h
+   986                                  	
+   987                                  	
+   988                                     
+   989 000005C1 555555555555               db 55h,55h,55h,55h,55h,55h  ;程序结束标志，监控bios程序，收到后自动跳转到内存0000:2000处执行
+   990                                  ;----------------------------------------------------------------------------------------------
+   991                                  
+   992                                  

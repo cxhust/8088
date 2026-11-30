@@ -1,0 +1,31 @@
+< THE SYMBOL TABLE >  mycode0000h2000h001.bin  --  emu8086 assembler version: 4.08 
+===================================================================================================
+Name                     	Offset    	Size      	Type      	Segment   
+===================================================================================================
+RECV_BYTE                	02003     	1         	VAR       	(NOSEG)   
+LED_STATE                	02004     	1         	VAR       	(NOSEG)   
+INTR_MASK                	02005     	1         	VAR       	(NOSEG)   
+UART_ISR                 	02006     	-1        	FAR       	(NOSEG)   
+TURN_ON                  	02025     	-1        	LABEL     	(NOSEG)   
+TURN_OFF                 	0202C     	-1        	LABEL     	(NOSEG)   
+UPDATE_LED               	02031     	-1        	LABEL     	(NOSEG)   
+ISR_EXIT                 	0203F     	-1        	LABEL     	(NOSEG)   
+INIT_UART                	02048     	-1        	LABEL     	(NOSEG)   
+INIT_PIC                 	02073     	-1        	LABEL     	(NOSEG)   
+INIT_LED                 	02090     	-1        	LABEL     	(NOSEG)   
+DELAY_1S                 	02098     	-1        	NEAR      	(NOSEG)   
+DELAY_OUTER              	0209D     	-1        	LABEL     	(NOSEG)   
+DELAY_INNER              	020A0     	-1        	LABEL     	(NOSEG)   
+MICRO_DELAY              	020AB     	-1        	LABEL     	(NOSEG)   
+SEND_CHAR                	020B2     	-1        	LABEL     	(NOSEG)   
+SEND_WAIT                	020B6     	-1        	LABEL     	(NOSEG)   
+SEND_STRING              	020C7     	-1        	LABEL     	(NOSEG)   
+SEND_LOOP                	020C9     	-1        	LABEL     	(NOSEG)   
+SEND_DONE                	020D3     	-1        	LABEL     	(NOSEG)   
+INIT                     	020D6     	-1        	LABEL     	(NOSEG)   
+MAIN_LOOP                	020F4     	-1        	LABEL     	(NOSEG)   
+MESSAGE                  	0210B     	1         	VAR       	(NOSEG)   
+===================================================================================================
+[ 2025/12/13  --  15:40:15 ] 
+< END >
+ 

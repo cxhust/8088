@@ -1,0 +1,81 @@
+
+ Start  Stop   Length Name                   Class
+ 00000H 00767H 00768H _TEXT                  CODE
+ 00768H 008F8H 00191H _DATA                  DATA
+ 00900H 00CFFH 00400H STACK                  STACK
+ 00D00H 00D00H 00000H CONST                  CONST
+ 00D00H 00D00H 00000H _BSS                   BSS
+ 00D00H 00D51H 00052H c_common               BSS
+
+ Origin   Group
+ 0000:0   DGROUP
+
+  Address         Publics by Name
+
+ 0000:0471       _DISPLAY_INTR
+ 0000:05DC       _MAIN
+ 0000:0794       _NMI_COUNT
+ 0000:0112       _NMI_HANDLER
+ 0000:9876  Abs  __ACRTUSED
+ 0000:0D00       _buffer
+ 0000:078E       _cs_adr
+ 0000:078D       _cx
+ 0000:03D1       _delay
+ 0000:040E       _display_numbers
+ 0000:0790       _ds_adr
+ 0000:08F4       _end_flag
+ 0000:04E9       _init_8253
+ 0000:03FD       _init_8255
+ 0000:050E       _init_8259
+ 0000:0157       _inp
+ 0000:014B       _outp
+ 0000:0837       _r_data
+ 0000:016B       _register_read
+ 0000:0796       _seg_codes
+ 0000:03AC       _set_int
+ 0000:0792       _ss_adr
+ 0000:0768       _str
+ 0000:0D50       _t_clock
+ 0000:053D       _t_clock_init
+ 0000:0553       _t_clock_uart_out
+ 0000:024F       _tiny_sprintf
+ 0000:05C8       _uart_fifo_read
+ 0000:011C       _uart_pc16550_init
+ 0000:017F       _uart_send
+ 0000:01A9       _uart_str_send
+
+  Address         Publics by Value
+
+ 0000:0112       _NMI_HANDLER
+ 0000:011C       _uart_pc16550_init
+ 0000:014B       _outp
+ 0000:0157       _inp
+ 0000:016B       _register_read
+ 0000:017F       _uart_send
+ 0000:01A9       _uart_str_send
+ 0000:024F       _tiny_sprintf
+ 0000:03AC       _set_int
+ 0000:03D1       _delay
+ 0000:03FD       _init_8255
+ 0000:040E       _display_numbers
+ 0000:0471       _DISPLAY_INTR
+ 0000:04E9       _init_8253
+ 0000:050E       _init_8259
+ 0000:053D       _t_clock_init
+ 0000:0553       _t_clock_uart_out
+ 0000:05C8       _uart_fifo_read
+ 0000:05DC       _MAIN
+ 0000:0768       _str
+ 0000:078D       _cx
+ 0000:078E       _cs_adr
+ 0000:0790       _ds_adr
+ 0000:0792       _ss_adr
+ 0000:0794       _NMI_COUNT
+ 0000:0796       _seg_codes
+ 0000:0837       _r_data
+ 0000:08F4       _end_flag
+ 0000:0D00       _buffer
+ 0000:0D50       _t_clock
+ 0000:9876  Abs  __ACRTUSED
+
+Program entry point at 0000:0100

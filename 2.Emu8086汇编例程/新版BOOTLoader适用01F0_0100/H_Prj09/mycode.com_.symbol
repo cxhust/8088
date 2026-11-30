@@ -1,0 +1,33 @@
+< THE SYMBOL TABLE >  mycode.com_  --  emu8086 assembler version: 4.08 
+===================================================================================================
+Name                     	Offset    	Size      	Type      	Segment   
+===================================================================================================
+INT_TRIGGERED            	00103     	1         	VAR       	(NOSEG)   
+INT_RELEASED             	00104     	1         	VAR       	(NOSEG)   
+RECV_CHAR                	00105     	1         	VAR       	(NOSEG)   
+TRIGGER_MSG              	00106     	1         	VAR       	(NOSEG)   
+RELEASE_MSG              	00120     	1         	VAR       	(NOSEG)   
+RECV_MSG                 	00144     	1         	VAR       	(NOSEG)   
+START_MSG                	00156     	1         	VAR       	(NOSEG)   
+END_MSG                  	0019C     	1         	VAR       	(NOSEG)   
+INIT_UART                	001B4     	-1        	LABEL     	(NOSEG)   
+INIT_PIC                 	001DF     	-1        	LABEL     	(NOSEG)   
+SET_INTERRUPT_VECTOR     	001F3     	-1        	LABEL     	(NOSEG)   
+UART_ISR                 	0020B     	-1        	FAR       	(NOSEG)   
+ISR_LOOP                 	0021D     	-1        	LABEL     	(NOSEG)   
+CHECK_OTHER              	0023E     	-1        	LABEL     	(NOSEG)   
+ISR_EXIT                 	0023E     	-1        	LABEL     	(NOSEG)   
+SEND_CHAR                	00256     	-1        	LABEL     	(NOSEG)   
+SEND_WAIT                	0025A     	-1        	LABEL     	(NOSEG)   
+SEND_STRING              	0026B     	-1        	LABEL     	(NOSEG)   
+SEND_STR_LOOP            	0026D     	-1        	LABEL     	(NOSEG)   
+SEND_STR_DONE            	00277     	-1        	LABEL     	(NOSEG)   
+CLEAR_ALL_INTERRUPTS     	0027A     	-1        	LABEL     	(NOSEG)   
+INITIALIZATION           	00291     	-1        	LABEL     	(NOSEG)   
+START123                 	0029E     	-1        	LABEL     	(NOSEG)   
+MAIN_LOOP                	002BA     	-1        	LABEL     	(NOSEG)   
+DELAY_LOOP               	002BD     	-1        	LABEL     	(NOSEG)   
+===================================================================================================
+[ 2025/9/17 ÐÇÆÚÈý  --  19:50:31 ] 
+< END >
+ 

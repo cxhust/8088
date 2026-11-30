@@ -1,0 +1,24 @@
+< THE SYMBOL TABLE >  H_Debug.com  --  emu8086 assembler version: 4.08 
+===================================================================================================
+Name                     	Offset    	Size      	Type      	Segment   
+===================================================================================================
+WAIT_MSG                 	00103     	1         	VAR       	(NOSEG)   
+SENDING_MSG              	00118     	1         	VAR       	(NOSEG)   
+DONE_MSG                 	0012E     	1         	VAR       	(NOSEG)   
+INIT_UART                	00143     	-1        	LABEL     	(NOSEG)   
+SEND_CHAR                	00162     	-1        	LABEL     	(NOSEG)   
+SEND_WAIT                	00166     	-1        	LABEL     	(NOSEG)   
+RECV_CHAR                	00177     	-1        	LABEL     	(NOSEG)   
+RECV_WAIT                	00178     	-1        	LABEL     	(NOSEG)   
+SEND_STRING              	00186     	-1        	LABEL     	(NOSEG)   
+SEND_STR_LOOP            	00188     	-1        	LABEL     	(NOSEG)   
+SEND_STR_DONE            	00192     	-1        	LABEL     	(NOSEG)   
+SEND_MEMORY              	00195     	-1        	LABEL     	(NOSEG)   
+SEND_MEM_LOOP            	001A2     	-1        	LABEL     	(NOSEG)   
+START                    	001B6     	-1        	LABEL     	(NOSEG)   
+AGAIN                    	001B9     	-1        	LABEL     	(NOSEG)   
+WAIT_FOR_R               	001BF     	-1        	LABEL     	(NOSEG)   
+===================================================================================================
+[ 2025/6/7  --  10:42:03 ] 
+< END >
+ 
